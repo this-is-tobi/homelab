@@ -19,3 +19,10 @@ adminUsers: []
 #   state: present # absent
 #   role: namespace-admin # cluster-admin | namespace-admin | view
 #   sudo: false # passwordless sudo on the hosts (default: false)
+
+# Host resolver
+# Written and locked identically on the gateway and every k3s node by the
+# common/resolv-conf role (nameservers default to the same two providers as
+# k3sResolvConfNameservers in k3s.yml).
+hostResolvConf:
+  enabled: true
