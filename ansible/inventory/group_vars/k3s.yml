@@ -16,12 +16,14 @@ k3sNodeIP: "{{ ansible_facts['eth0']['ipv4']['address'] }}"
 # 3-nameserver resolver limit. CoreDNS (dnsPolicy: Default, random upstream
 # per query) and hostNetwork pods resolve with this list, so it must be ONE
 # coherent upstream set — never mix the Pi-hole with public resolvers.
-# Quad9 only, the same upstreams the Pi-hole itself forwards to. 1 to 3
-# entries. The host's own resolver is left alone.
+# Quad9 and Cloudflare, the same upstreams the Pi-hole itself forwards to:
+# two providers, so one provider's unreachable port 53 does not take cluster
+# DNS down. 1 to 3 entries. The host's own resolver is left alone.
 k3sResolvConfPath: /etc/rancher/k3s/resolv.conf
 k3sResolvConfNameservers:
   - 9.9.9.9
   - 9.9.9.10
+  - 1.1.1.1
 
 # --- Networking choices (see inventory-example/group_vars/k3s.yml for the
 # full explanation of each option and how to move between them) ---
