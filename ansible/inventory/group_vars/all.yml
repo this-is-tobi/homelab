@@ -22,7 +22,13 @@ adminUsers: []
 
 # Host resolver
 # Written and locked identically on the gateway and every k3s node by the
-# common/resolv-conf role (nameservers default to the same two providers as
-# k3sResolvConfNameservers in k3s.yml).
+# common/resolv-conf role. This one list also feeds the kubelet's resolv.conf
+# (k3s.yml) and the Pi-hole's upstreams (gateway.yml). Cloudflare and Google:
+# Quad9 answers REFUSED to this network, and CoreDNS does not try another
+# upstream after a REFUSED.
 hostResolvConf:
   enabled: true
+  nameservers:
+    - 1.1.1.1
+    - 8.8.8.8
+    - 1.0.0.1
