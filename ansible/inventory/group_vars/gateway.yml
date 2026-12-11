@@ -21,6 +21,7 @@ pihole:
   version: 2026.04.1
   domain: pihole.{{ localRootDomain }}
   password: "{{ vault_pihole_password }}"
+  upstreams: "{{ hostResolvConf.nameservers }}"
 wireguard:
   enabled: false
   version: "15"
