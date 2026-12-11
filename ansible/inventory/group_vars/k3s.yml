@@ -18,7 +18,7 @@ k3sNodeIP: "{{ ansible_facts['eth0']['ipv4']['address'] }}"
 # coherent upstream set — never mix the Pi-hole with public resolvers.
 # Quad9 and Cloudflare, the same upstreams the Pi-hole itself forwards to:
 # two providers, so one provider's unreachable port 53 does not take cluster
-# DNS down. 1 to 3 entries. The host's own resolver is left alone.
+# DNS down. 1 to 3 entries. The host's own resolver is hostResolvConf (all.yml).
 k3sResolvConfPath: /etc/rancher/k3s/resolv.conf
 k3sResolvConfNameservers:
   - 9.9.9.9
