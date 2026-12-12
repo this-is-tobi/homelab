@@ -7,7 +7,7 @@ homepage:
       layout:
       - Core Services:
           style: row
-          columns: 3
+          columns: 4
       - Platform Services:
           style: row
           columns: 3
@@ -45,6 +45,11 @@ homepage:
           siteMonitor: https://sso.core.ohmlab.fr
           description: Single Sign On management
           icon: keycloak.png
+      - Teleport:
+          href: https://teleport.core.ohmlab.fr
+          siteMonitor: https://teleport.core.ohmlab.fr
+          description: Secure access to cluster & infrastructure
+          icon: teleport.png
     - Platform Services:
       - Argo-cd:
           href: https://gitops.ohmlab.fr
