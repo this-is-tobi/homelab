@@ -44,6 +44,18 @@ traefik:
       proxyProtocol:
         trustedIPs:
         - 192.168.1.99/32
+    # Teleport's TLS passthrough has an entryPoint of its own: on websecure
+    # the wildcard listeners terminate every host below ohmlab.fr, Teleport's
+    # included. HAProxy sends its SNI here (haproxy.tlsPassthrough in
+    # ansible/inventory/group_vars/gateway.yml).
+    passthrough:
+      port: 8444
+      expose:
+        default: true
+      exposedPort: 8444
+      proxyProtocol:
+        trustedIPs:
+        - 192.168.1.99/32
   # Traefik dashboard UI is intentionally NOT exposed. It lives on the
   # internal `traefik` entrypoint (api@internal) with no clean Service path
   # for oauth2-proxy, and the lan-only ipAllowList can't gate it: with the
@@ -97,5 +109,7 @@ gateway:
   tlsPassthroughListeners:
   - name: tls-teleport
     hostname: "*.teleport.core.ohmlab.fr"
+    port: 8444
   - name: tls-teleport-apex
     hostname: teleport.core.ohmlab.fr
+    port: 8444

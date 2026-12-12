@@ -16,6 +16,16 @@ haproxy:
   ingressDefault: traefik
   traefikHttpPort: 80
   traefikHttpsPort: 443
+  # Teleport terminates its own TLS: its SNIs go to traefik's `passthrough`
+  # entryPoint (core/traefik.yaml), not the HTTPS one, which terminates every
+  # host below ohmlab.fr.
+  tlsPassthrough:
+    - name: teleport
+      port: 8444
+      sniHosts:
+        - teleport.core.{{ rootDomain }}
+      sniSuffixes:
+        - .teleport.core.{{ rootDomain }}
 pihole:
   enabled: true
   version: 2026.04.1
