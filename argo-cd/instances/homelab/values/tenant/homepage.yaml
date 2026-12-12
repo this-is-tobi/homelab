@@ -25,7 +25,7 @@ homepage:
           description: Homelab infrastructure as code
           icon: github.png
       - Portfolio:
-        - href: https://this-is-tobi.com/homelab/introduction
+        - href: https://this-is-tobi.com/ohmlab/introduction
           description: Personal portfolio website
           icon: vite.png
     services:
