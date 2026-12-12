@@ -82,6 +82,21 @@ homepage:
           siteMonitor: https://hubble.int.ohmlab.fr
           description: Cilium network flow visibility (LAN only)
           icon: cilium.png
+      - Traefik:
+          href: https://traefik.int.ohmlab.fr
+          siteMonitor: https://traefik.int.ohmlab.fr
+          description: Ingress routes and middlewares (LAN only)
+          icon: traefik.png
+      - Pi-hole:
+          href: https://pihole.int.ohmlab.fr
+          siteMonitor: https://pihole.int.ohmlab.fr
+          description: Network DNS and ad blocking (LAN only)
+          icon: pi-hole.png
+      - HAProxy:
+          href: https://haproxy.int.ohmlab.fr
+          siteMonitor: https://haproxy.int.ohmlab.fr
+          description: Gateway load balancer and node health (LAN only)
+          icon: haproxy.png
 
 gateway:
   enabled: true
