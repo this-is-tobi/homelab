@@ -6,6 +6,7 @@ gateway:
   backendTLS: true
   routes:
   - name: vault
+    listener: https-wildcard-core
     hostnames:
     - vault.core.ohmlab.fr
     rules:

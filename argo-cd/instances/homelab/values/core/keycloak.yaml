@@ -3,6 +3,7 @@ gateway:
   gatewayNamespace: kube-system
   routes:
   - name: keycloak
+    listener: https-wildcard-core
     hostnames:
     - sso.core.ohmlab.fr
     rules:
