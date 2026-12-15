@@ -1,5 +1,8 @@
 # The workspace file of the ohmlab CLI.
 
+# The checkout of ohmlab that `ohmlab provision` takes its playbook from.
+product: ../ohmlab
+
 # The name of the cluster, user and context `ohmlab kubeconfig` merges.
 contextName: homelab
 

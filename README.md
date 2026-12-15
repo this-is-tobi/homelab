@@ -11,7 +11,8 @@ ohmlab provides the charts, the bootstrap chart, the controller and the provisio
 | `argo-cd/instances/homelab/`  | The instance: `instance.yaml`, the `core.yaml` and `tenant.yaml` catalogs, and `values/{core,tenant}/<app>.yaml` |
 | `ansible/inventory/`          | The hosts and the variables of the provisioning roles (`vault.yml` is encrypted with ansible-vault) |
 | [docs/hardware.md](docs/hardware.md) | The machines and the choices made for them                                            |
-| `ohmlab.yaml`                 | The ohmlab CLI's workspace file: the in-cluster ports `ohmlab audit tls` allows to stay plaintext, each with its reason |
+| `ohmlab.yaml`                 | The ohmlab CLI's workspace file: the ohmlab checkout it provisions from, the cluster's context, and the in-cluster ports `ohmlab audit tls` allows to stay plaintext, each with its reason |
+| `mise.toml`, `mise.lock`      | The ohmlab CLI version this repository uses, and the checksums of its release archives |
 
 ## How the cluster reads it
 
@@ -19,15 +20,14 @@ The root manager of the cluster's Argo CD takes its charts from the ohmlab repos
 
 ## Provisioning
 
-From an ohmlab checkout, pointing Ansible at this inventory:
+`mise install` puts the `ohmlab` CLI this repository pins on the PATH. `ohmlab.yaml` points it at the ohmlab checkout the playbook comes from (`product: ../ohmlab`, a sibling directory) and the inventory is this repository's. The vault password is read from `ansible/.vault_password`.
 
 ```sh
-ANSIBLE_INVENTORY=<path to this repository>/ansible/inventory \
-ANSIBLE_VAULT_PASSWORD_FILE=<path to the vault password> \
-./run.sh -p ./ansible/install.yml
+ohmlab provision --tags haproxy -- --check --diff   # dry run
+ohmlab provision --tags haproxy
 ```
 
-Add `-k` to fetch the kubeconfig. Its context is named `ohmlab` unless `KUBE_CONTEXT_NAME` says otherwise, and this cluster's is `homelab`.
+`--tags` picks the plays (`gateway`, `haproxy`, `pihole`, `crowdsec`, `k3s`, ...), and `ohmlab kubeconfig` fetches the kubeconfig, whose context is named `homelab`. From an ohmlab checkout, `./run.sh -p ./ansible/install.yml` does the same with `ANSIBLE_INVENTORY` and `ANSIBLE_VAULT_PASSWORD_FILE` pointing at this inventory and the vault password.
 
 ## Bootstrap
 
