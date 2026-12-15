@@ -28,7 +28,7 @@ haproxy:
         - .teleport.core.{{ rootDomain }}
 pihole:
   enabled: true
-  version: 2026.04.1
+  version: 2026.11.0
   domain: pihole.{{ localRootDomain }}
   password: "{{ vault_pihole_password }}"
   upstreams: "{{ hostResolvConf.nameservers }}"
