@@ -26,6 +26,21 @@ haproxy:
         - teleport.core.{{ rootDomain }}
       sniSuffixes:
         - .teleport.core.{{ rootDomain }}
+  # The NodePorts of the equero mail Service (Stalwart, pinned to pi8). It is
+  # externalTrafficPolicy: Local, so only pi8 passes the health check.
+  tcpForwards:
+    - name: smtp
+      port: 25
+      nodePort: 30025
+    - name: submissions
+      port: 465
+      nodePort: 30465
+    - name: submission
+      port: 587
+      nodePort: 30587
+    - name: imaps
+      port: 993
+      nodePort: 30993
 pihole:
   enabled: true
   version: 2026.04.1
