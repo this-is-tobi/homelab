@@ -10,6 +10,15 @@
   "prConcurrentLimit": 5,
   "packageRules": [
     {
+      "description": "The gateway services run from the compose files the provisioning writes on pi-gw: merging a bump applies nothing until the role is run",
+      "matchFileNames": [
+        "ansible/inventory/group_vars/gateway.yml"
+      ],
+      "prBodyNotes": [
+        "Merging applies nothing. On the gateway, run `ohmlab provision --tags <crowdsec|pihole>` in a quiet moment: the container is recreated."
+      ]
+    },
+    {
       "description": "k3s moves one minor at a time (Kubernetes does not support skipping one) and merging the PR upgrades every node in the next maintenance window — one PR per minor, minors gated behind the dashboard, and a week of soak for re-spun releases",
       "matchDepNames": [
         "k3s-io/k3s"
@@ -87,6 +96,16 @@
       "depNameTemplate": "ghcr.io/this-is-tobi/charts/ohmlab",
       "datasourceTemplate": "docker",
       "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "Gateway service versions (the image tag of a Docker Compose service on pi-gw): a `# renovate: datasource=... depName=...` comment above the `version:` line opts it in",
+      "managerFilePatterns": [
+        "/^ansible/inventory/group_vars/gateway\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)(?:\\s+versioning=(?<versioning>\\S+))?\\s*\\n\\s*version:\\s*\"?(?<currentValue>[^\"\\s]+)\"?"
+      ]
     }
   ]
 }
