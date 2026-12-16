@@ -43,6 +43,7 @@ haproxy:
       nodePort: 30993
 pihole:
   enabled: true
+  # renovate: datasource=docker depName=pihole/pihole
   version: 2026.11.0
   domain: pihole.{{ localRootDomain }}
   password: "{{ vault_pihole_password }}"
@@ -56,6 +57,7 @@ wireguard:
   # allowedIps: ""
 crowdsec:
   enabled: true
+  # renovate: datasource=docker depName=crowdsecurity/crowdsec versioning=semver
   version: v1.8.3
   gid: "1000"
   console_key: "{{ vault_crowdsec_console_key | default('') }}"
