@@ -1,7 +1,8 @@
 ---
 gatewayIp: "{{ hostvars[groups['gateway'][0]]['ansible_host'] }}"
 haproxy:
-  version: alpine3.22
+  # renovate: datasource=docker depName=haproxy
+  version: 3.5.0-alpine
   # LAN CIDR allowed to reach the kube-apiserver (:6443) and the HAProxy
   # stats page. Defaults to the gateway's /24 when empty.
   lanCidr: ""
@@ -50,7 +51,8 @@ pihole:
   upstreams: "{{ hostResolvConf.nameservers }}"
 wireguard:
   enabled: false
-  version: "15"
+  # renovate: datasource=docker depName=ghcr.io/wg-easy/wg-easy
+  version: "15.5.0"
   domain: "vpn.{{ rootDomain }}"
   password: "{{ vault_wireguard_password }}"
   ipRange: 192.168.27.x

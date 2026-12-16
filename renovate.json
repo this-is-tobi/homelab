@@ -15,7 +15,7 @@
         "ansible/inventory/group_vars/gateway.yml"
       ],
       "prBodyNotes": [
-        "Merging applies nothing. On the gateway, run `ohmlab provision --tags <crowdsec|pihole>` in a quiet moment: the container is recreated."
+        "Merging applies nothing. On the gateway, run `ohmlab provision --tags <haproxy|pihole|crowdsec|wireguard>` in a quiet moment: the container is recreated. A wg-easy major changes how it is configured: check the gateway/wireguard role first."
       ]
     },
     {
