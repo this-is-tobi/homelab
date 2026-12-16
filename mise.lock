@@ -3,7 +3,7 @@
 lockfile_version = 5
 
 [[tools."github:this-is-tobi/ohmlab"]]
-version = "0.11.5"
+version = "0.11.6"
 backend = "github:this-is-tobi/ohmlab"
 specifiers = ["0.11.5"]
 unsupported_platforms = ["windows-x64"]
