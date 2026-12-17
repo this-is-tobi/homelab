@@ -20,6 +20,14 @@ vso:
     crowdsecDbReader:
       enabled: true
 
+# The gateway's own CrowdSec engine and firewall bouncer, scraped over the LAN
+# (published by the gateway role's `crowdsec.metrics`).
+monitoring:
+  gatewayScrape:
+    enabled: true
+    engineTargets: ["192.168.1.99:6060"]
+    bouncerTargets: ["192.168.1.99:60601"]
+
 # Zero-trust NetworkPolicy: default-deny with explicit allow rules for
 # only the traffic this namespace needs.
 networkPolicy:
