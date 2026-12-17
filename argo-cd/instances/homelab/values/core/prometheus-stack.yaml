@@ -52,6 +52,13 @@ kube-prometheus-stack:
         secretKeyRef:
           name: prometheus-stack-pg-cluster-app
           key: password
+      # Optional: Grafana starts without it, and the CrowdSec data source then
+      # has no password until the Secret exists and Grafana restarts.
+      CROWDSEC_DB_PASSWORD:
+        secretKeyRef:
+          name: grafana-crowdsec-reader
+          key: password
+          optional: true
     # TLS from the internal CA: Grafana's chart has no switch, so the recipe
     # (protocol, the tls mount, HTTPS probes, the https scrape, the sidecars'
     # https reloads) is set here, and the app checks it.
@@ -73,6 +80,15 @@ kube-prometheus-stack:
         auth_url: "https://sso.core.ohmlab.fr/realms/ohmlab/protocol/openid-connect/auth"
         token_url: "https://sso.core.ohmlab.fr/realms/ohmlab/protocol/openid-connect/token"
         api_url: "https://sso.core.ohmlab.fr/realms/ohmlab/protocol/openid-connect/userinfo"
+
+# Grafana's data source on the CrowdSec database (the reader role is the
+# crowdsec app's grafanaReader).
+crowdsecDatasource:
+  enabled: true
+vso:
+  vaultStaticSecrets:
+    crowdsecReader:
+      enabled: true
 
 # The gateway verifies Grafana against the CA of its own certificate's Secret:
 # no trust bundle in this namespace.
