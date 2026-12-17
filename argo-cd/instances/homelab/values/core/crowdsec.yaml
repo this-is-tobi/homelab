@@ -4,6 +4,21 @@ cnpg:
     initdb:
       secret:
         name: crowdsec-pg-cluster-app
+    # Grafana's login to the activity tables (grafanaReader below).
+    roles:
+    - name: grafana_reader
+      ensure: present
+      login: true
+      passwordSecret: {name: crowdsec-pg-cluster-reader}
+
+# Grafana reads what CrowdSec recorded (alerts, decisions) for the "CrowdSec
+# activity" dashboard; the password is the Vault seed postgres.reader.
+grafanaReader:
+  enabled: true
+vso:
+  vaultStaticSecrets:
+    crowdsecDbReader:
+      enabled: true
 
 # Zero-trust NetworkPolicy: default-deny with explicit allow rules for
 # only the traffic this namespace needs.
@@ -38,6 +53,18 @@ networkPolicy:
           matchLabels: { app.kubernetes.io/name: cloudnative-pg }
       ports:
       - { protocol: TCP, port: 8000 }
+      - { protocol: TCP, port: 5432 }
+  - name: grafana-reader
+    podSelector:
+      matchLabels: { cnpg.io/cluster: crowdsec-pg-cluster }
+    rules:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: prometheus-stack
+        podSelector:
+          matchLabels: { app.kubernetes.io/name: grafana }
+      ports:
       - { protocol: TCP, port: 5432 }
   extraEgress:
   - name: apiserver
