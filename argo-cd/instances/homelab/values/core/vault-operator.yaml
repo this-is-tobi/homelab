@@ -268,6 +268,11 @@ ohmlab:
         keycloak:
           clientId: grafana-core
           clientSecret: "<ref:ohmlab/platforms/production/core/keycloak#clients.grafana-core.clientSecret>"
+        # Grafana's read-only login to the CrowdSec database. Generated here,
+        # first in the file, and copied by the crowdsec path below (same
+        # pattern as the Traefik bouncer key).
+        crowdsecReader:
+          password: "<random:24>"
         postgres:
           admin:
             username: postgres
@@ -329,6 +334,10 @@ ohmlab:
           app:
             username: crowdsec
             password: "<random:24>"
+          # The role Grafana reads the CrowdSec activity tables with.
+          reader:
+            username: grafana_reader
+            password: "<ref:ohmlab/platforms/production/core/prometheus-stack#crowdsecReader.password>"
           database: crowdsec
           host: crowdsec-pg-cluster-rw
           port: "5432"
