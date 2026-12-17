@@ -62,6 +62,7 @@ crowdsec:
   # renovate: datasource=docker depName=crowdsecurity/crowdsec versioning=semver
   version: v1.8.3
   gid: "1000"
+  metrics: true
   console_key: "{{ vault_crowdsec_console_key | default('') }}"
   console_name: pi-gw
   console_tags: gateway haproxy
