@@ -3,43 +3,43 @@
 lockfile_version = 5
 
 [[tools."github:this-is-tobi/ohmlab"]]
-version = "0.11.6"
+version = "0.11.7"
 backend = "github:this-is-tobi/ohmlab"
-specifiers = ["0.11.5"]
+specifiers = ["v0.11.7"]
 unsupported_platforms = ["windows-x64"]
 
 [tools."github:this-is-tobi/ohmlab"."platforms.linux-arm64"]
-checksum = "sha256:e5314f952bfd68792e0b9687fdba979c19b60b5a62133aa118ee74700dc18d38"
-url = "https://github.com/this-is-tobi/ohmlab/releases/download/v0.11.5/ohmlab_0.11.5_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/this-is-tobi/ohmlab/releases/assets/867624549"
+checksum = "sha256:9bd861214198da49e73b9cc2eb84b37697291f92430c255666e93c2237390532"
+url = "https://github.com/this-is-tobi/ohmlab/releases/download/v0.11.7/ohmlab_0.11.7_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/this-is-tobi/ohmlab/releases/assets/895811364"
 provenance = "github-attestations"
 
 [tools."github:this-is-tobi/ohmlab"."platforms.linux-arm64-musl"]
-checksum = "sha256:e5314f952bfd68792e0b9687fdba979c19b60b5a62133aa118ee74700dc18d38"
-url = "https://github.com/this-is-tobi/ohmlab/releases/download/v0.11.5/ohmlab_0.11.5_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/this-is-tobi/ohmlab/releases/assets/867624549"
+checksum = "sha256:9bd861214198da49e73b9cc2eb84b37697291f92430c255666e93c2237390532"
+url = "https://github.com/this-is-tobi/ohmlab/releases/download/v0.11.7/ohmlab_0.11.7_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/this-is-tobi/ohmlab/releases/assets/895811364"
 provenance = "github-attestations"
 
 [tools."github:this-is-tobi/ohmlab"."platforms.linux-x64"]
-checksum = "sha256:6967fe9dffbb200969f3044fe31be7b2970b7b782b57e04dfa5891421abe25c9"
-url = "https://github.com/this-is-tobi/ohmlab/releases/download/v0.11.5/ohmlab_0.11.5_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/this-is-tobi/ohmlab/releases/assets/867624553"
+checksum = "sha256:4e8094260577d565aef0334a945acbf5a63121e43cda536a2b2feb65afcdba4c"
+url = "https://github.com/this-is-tobi/ohmlab/releases/download/v0.11.7/ohmlab_0.11.7_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/this-is-tobi/ohmlab/releases/assets/895811363"
 provenance = "github-attestations"
 
 [tools."github:this-is-tobi/ohmlab"."platforms.linux-x64-musl"]
-checksum = "sha256:6967fe9dffbb200969f3044fe31be7b2970b7b782b57e04dfa5891421abe25c9"
-url = "https://github.com/this-is-tobi/ohmlab/releases/download/v0.11.5/ohmlab_0.11.5_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/this-is-tobi/ohmlab/releases/assets/867624553"
+checksum = "sha256:4e8094260577d565aef0334a945acbf5a63121e43cda536a2b2feb65afcdba4c"
+url = "https://github.com/this-is-tobi/ohmlab/releases/download/v0.11.7/ohmlab_0.11.7_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/this-is-tobi/ohmlab/releases/assets/895811363"
 provenance = "github-attestations"
 
 [tools."github:this-is-tobi/ohmlab"."platforms.macos-arm64"]
-checksum = "sha256:5080c2f0a238ec16843d2570284314b2c7a06a15329534a0dc04d550b91e40e0"
-url = "https://github.com/this-is-tobi/ohmlab/releases/download/v0.11.5/ohmlab_0.11.5_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/this-is-tobi/ohmlab/releases/assets/867624548"
+checksum = "sha256:05521e0ddb4cab9cff962ad0f3b0a65a2f2c636e728f1c96b4dee2efbed69286"
+url = "https://github.com/this-is-tobi/ohmlab/releases/download/v0.11.7/ohmlab_0.11.7_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/this-is-tobi/ohmlab/releases/assets/895811371"
 provenance = "github-attestations"
 
 [tools."github:this-is-tobi/ohmlab"."platforms.macos-x64"]
-checksum = "sha256:e1cc94d0a0201b1c4cffafa964dc51b81e6c6da626c219cc07cfb3bbbdeca41e"
-url = "https://github.com/this-is-tobi/ohmlab/releases/download/v0.11.5/ohmlab_0.11.5_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/this-is-tobi/ohmlab/releases/assets/867624550"
+checksum = "sha256:c38fcc6859757ebc9d13a17ab5028736997116629dfad36a286b966ba9986207"
+url = "https://github.com/this-is-tobi/ohmlab/releases/download/v0.11.7/ohmlab_0.11.7_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/this-is-tobi/ohmlab/releases/assets/895811368"
 provenance = "github-attestations"
