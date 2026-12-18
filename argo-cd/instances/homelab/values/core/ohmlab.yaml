@@ -43,11 +43,13 @@ rootManager:
     # The instance folders (argo-cd/instances/*).
     values: https://github.com/this-is-tobi/homelab.git
 
-# Dormant CoreDNS capability (templates/coredns.yaml) — coredns.enabled
-# stays false (chart default) until a deliberate activation decision.
-# This only supplies the node list so it's ready to go the moment it's
-# turned on, nothing renders until then.
+# CoreDNS owned by this chart instead of k3s's single replica (k3s's is off:
+# k3sBundledCoreDns: false in ansible/inventory/group_vars/k3s.yml, which CI
+# checks against this). Two replicas spread over nodes; nodeHosts is the node
+# list, static because k3s no longer maintains it.
 coredns:
+  enabled: true
+  replicas: 2
   nodeHosts:
   - { ip: 192.168.1.100, name: pi0 }
   - { ip: 192.168.1.101, name: pi1 }
