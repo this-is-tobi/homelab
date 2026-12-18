@@ -25,6 +25,7 @@ jobs:
     with:
       ref: main
       product-repository: this-is-tobi/ohmlab
+      k3s-vars-path: ansible/inventory/group_vars/k3s.yml
 
   # Scans the commits the pull request brings. The shared workflow's default
   # walks the whole history.

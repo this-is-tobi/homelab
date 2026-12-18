@@ -52,6 +52,14 @@ k3sServiceLb: false
 #   Vault) additionally get a HARD exclusion via
 #   `nodeSelector: {node-type: worker}` in their own app values.
 k3sTaintMasters: true
+#
+# false: k3s deploys no CoreDNS (`--disable coredns`); the ohmlab chart owns it
+#   (argo-cd/instances/homelab/values/core/ohmlab.yaml: 2 replicas spread over
+#   the nodes, so cluster DNS no longer sits on one node). Keep
+#   `coredns.enabled` there in step: CI checks the pair. The flag is read per
+#   server: one that restarts without it puts k3s's CoreDNS back and
+#   overwrites the chart's ConfigMap, so roll it to all three masters.
+k3sBundledCoreDns: false
 
 # Composed from the choices above — normally no need to edit these directly.
 # --flannel-backend / --disable-network-policy are SERVER-only flags;
@@ -61,6 +69,7 @@ k3sCniServerArgs: >-
 k3sCniAgentArgs: >-
   {% if k3sCni == 'cilium' %}{% else %}--flannel-iface {{ k3sFlanneliface }}{% endif %}
 k3sServiceLbArgs: "{{ '' if k3sServiceLb | bool else '--disable servicelb' }}"
+k3sCoreDnsArgs: "{{ '' if k3sBundledCoreDns | bool else '--disable coredns' }}"
 k3sMasterTaintArgs: >-
   {{ '--node-taint node-role.kubernetes.io/control-plane=true:PreferNoSchedule' if k3sTaintMasters | bool else '' }}
 
@@ -73,6 +82,7 @@ k3sExtraServerArgs: >-
   {{ k3sExtraArgs }}
   {{ k3sCniServerArgs }}
   {{ k3sServiceLbArgs }}
+  {{ k3sCoreDnsArgs }}
   {{ k3sMasterTaintArgs }}
   --tls-san {{ hostvars[groups['gateway'][0]]['ansible_host'] }}
   --disable local-storage
