@@ -116,6 +116,11 @@ apps:
 - app: system-upgrade
   enabled: "true"
   syncWave: 60
+# The Secret k3s uploads its etcd snapshots with (the servers' k3sEtcdS3).
+- app: k3s
+  enabled: "true"
+  namespace: kube-system
+  syncWave: 60
 - app: crowdsec
   enabled: "true"
   namespace: crowdsec
