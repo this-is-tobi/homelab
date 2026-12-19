@@ -42,6 +42,13 @@ storage:
       region: us-east-1
       size: 50Gi
       storageClass: longhorn-two-replicas
+      # The control plane's etcd snapshots come from the servers themselves.
+      # sources: Cilium's pod CIDR, which host traffic leaves from, as for
+      # Kyverno's webhook and Longhorn; clusterIP: free in the service CIDR,
+      # and the one ansible's k3sEtcdS3IP maps the store's name to.
+      hostAccess:
+        sources: [10.45.0.0/16]
+        clusterIP: 10.43.0.250
       # Encrypted copy of the store's replicated buckets in Scaleway, written
       # hourly.
       replica:
