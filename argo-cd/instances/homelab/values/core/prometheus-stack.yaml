@@ -81,6 +81,13 @@ kube-prometheus-stack:
         token_url: "https://sso.core.ohmlab.fr/realms/ohmlab/protocol/openid-connect/token"
         api_url: "https://sso.core.ohmlab.fr/realms/ohmlab/protocol/openid-connect/userinfo"
 
+cnpg:
+  cluster:
+    storage:
+      storageClass: longhorn-database
+    walStorage:
+      storageClass: longhorn-database
+
 # Grafana's data source on the CrowdSec database (the reader role is the
 # crowdsec app's grafanaReader).
 crowdsecDatasource:

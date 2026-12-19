@@ -4,6 +4,10 @@ cnpg:
     initdb:
       secret:
         name: crowdsec-pg-cluster-app
+    storage:
+      storageClass: longhorn-database
+    walStorage:
+      storageClass: longhorn-database
     # Grafana's login to the activity tables (grafanaReader below).
     roles:
     - name: grafana_reader
