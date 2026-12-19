@@ -61,6 +61,14 @@ sso:
 storageClasses:
   longhorn-two-replicas:
     numberOfReplicas: 2
+  # CloudNativePG data and WAL volumes: the database keeps its own standby and
+  # base backups, so two replicas are enough, and the `trim` group keeps them
+  # out of the daily snapshots that would pin every block WAL recycling
+  # rewrites. Reaches volumes created from now on; the existing ones were moved
+  # by hand.
+  longhorn-database:
+    numberOfReplicas: 2
+    recurringJobGroups: [trim]
 
 backups:
   recurringJobs:

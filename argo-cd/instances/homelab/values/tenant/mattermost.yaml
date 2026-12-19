@@ -43,6 +43,10 @@ cnpg:
     initdb:
       secret:
         name: mattermost-pg-cluster-app
+    storage:
+      storageClass: longhorn-database
+    walStorage:
+      storageClass: longhorn-database
 
 # Zero-trust NetworkPolicy: default-deny with explicit allow rules for
 # only the traffic this namespace needs. Kubelet probes need no ingress
