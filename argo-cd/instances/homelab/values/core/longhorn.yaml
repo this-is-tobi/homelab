@@ -54,8 +54,9 @@ sso:
 
 # Volume data protection. Snapshots are LOCAL (copy-on-write on the same
 # disks) and need no S3 — they protect against app-level mistakes, not disk
-# loss. Off-cluster backups additionally need defaultSettings.backupTarget +
-# the longhorn-s3 credential secret (see below), same S3 bucket as CNPG.
+# loss. Backups go to the backups store through the `volumes` claim (the
+# manager sets backups.target and the longhorn-s3 Secret), and from there to
+# the cloud replica.
 # Two replicas: for data that is not worth three copies on these disks
 # (Prometheus), or whose app already keeps another copy on another node.
 storageClasses:
@@ -90,11 +91,20 @@ backups:
     groups: [trim]
     retain: 1
     concurrency: 1
-  # Uncomment together with backupTarget + the longhorn-s3 secret:
-  # - name: backup-weekly
-  #   task: backup
-  #   cron: "0 4 * * 0"
-  #   retain: 4
+  # The volumes of the `backup` group go to the backups store every evening,
+  # between the Postgres base backups (20:00 to 20:50 UTC) and Vault's snapshot
+  # (22:00): the data that exists nowhere else (Git repositories, recordings,
+  # the mail store). Databases and Vault have their own backups; Prometheus and
+  # Loki can be rebuilt. A volume joins with the label
+  # recurring-job-group.longhorn.io/backup=enabled, and the same with `default`
+  # to keep its daily snapshot: belonging to a group takes it out of `default`.
+  # One at a time: the backup reads its volume's disk.
+  - name: backup-daily
+    task: backup
+    cron: "30 21 * * *"
+    groups: [backup]
+    retain: 14
+    concurrency: 1
 
 longhorn:
   # Sized for this cluster: four storage nodes (pi1, pi2, pi5, pi6), each a
@@ -122,15 +132,6 @@ longhorn:
     replicas: 2
   longhornUI:
     replicas: 1
-  # Off-cluster backup destination — uncomment when the S3 keys exist (same
-  # blocker as the CNPG `backup.enabled` flags): create the `longhorn-s3`
-  # secret in longhorn-system with AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY
-  # / AWS_ENDPOINTS=https://s3.fr-par.scw.cloud (via a VSO vaultStaticSecret
-  # like longhornSso above), then:
-  # defaultSettings:
-  #   backupTarget: "s3://ohmlab-backups@fr-par/longhorn"
-  # ⚠ networkPolicy below is egress-deny: also uncomment the s3-backup
-  # extraEgress rule so instance-managers can reach the S3 endpoint.
 
 # Zero-trust NetworkPolicy: default-deny with explicit allow rules for
 # only the traffic this namespace needs. iSCSI/NFS rules below use the
@@ -184,13 +185,6 @@ networkPolicy:
       - ipBlock: { cidr: 192.168.1.0/24 }
       ports:
       - { protocol: TCP, port: 6443 }
-  # Uncomment together with defaultSettings.backupTarget (S3 backups).
-  # - name: s3-backup
-  #   rules:
-  #   - to:
-  #     - ipBlock: { cidr: 0.0.0.0/0, except: [10.45.0.0/16, 192.168.1.0/24] }
-  #     ports:
-  #     - { protocol: TCP, port: 443 }
   - name: sso-hairpin
     podSelector:
       matchLabels: { app.kubernetes.io/name: sso, app.kubernetes.io/instance: longhorn-system }
