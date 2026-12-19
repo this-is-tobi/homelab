@@ -42,6 +42,14 @@ storage:
       region: us-east-1
       size: 50Gi
       storageClass: longhorn-two-replicas
+      # Encrypted copy of the store's replicated buckets in Scaleway, written
+      # hourly. dryRun lists what each run would copy and copies nothing.
+      replica:
+        endpoint: https://s3.fr-par.scw.cloud
+        region: fr-par
+        bucket: ohmlab-backups
+        provider: Scaleway
+        dryRun: true
   backups: rustfs-backups
   wireConsumers: true
   # The clients' egress to the store. prometheus-stack's claim gets none: its
