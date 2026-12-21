@@ -45,7 +45,7 @@ haproxy:
 pihole:
   enabled: true
   # renovate: datasource=docker depName=pihole/pihole
-  version: 2026.11.0
+  version: 2026.12.0
   domain: pihole.{{ localRootDomain }}
   password: "{{ vault_pihole_password }}"
   upstreams: "{{ hostResolvConf.nameservers }}"
