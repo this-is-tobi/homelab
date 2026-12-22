@@ -14,6 +14,15 @@ gateway:
       backendPort: 8200
 
 vault:
+  # Six workers for three pods: never two on one node, whose loss would take
+  # the raft quorum with it.
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: vault
+        topologyKey: kubernetes.io/hostname
   externalConfig:
     # Requires the NAT hairpin from inside the cluster to Keycloak's
     # public hostname (sso.core.ohmlab.fr) to work: vault-configurer
