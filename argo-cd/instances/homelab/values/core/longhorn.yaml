@@ -122,6 +122,12 @@ longhorn:
     # Longhorn skips a value that does not name every data engine
     # ("mismatched data engines"), so v2, unused here, keeps its default.
     engineReplicaTimeout: '{"v1":"20","v2":"8"}'
+    # The probe of the engine-image pods runs a binary: a loaded Pi 4 takes
+    # longer than the default 4 s, and each restart takes away the binary that
+    # the node needs to attach a volume. Longhorn restarts all these pods at
+    # once when either value changes.
+    engineImagePodLivenessProbePeriod: 30
+    engineImagePodLivenessProbeTimeout: 10
   # Control-plane pods of Longhorn: two of each are enough to survive a node.
   csi:
     attacherReplicaCount: 2
