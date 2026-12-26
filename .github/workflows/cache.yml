@@ -1,0 +1,43 @@
+name: Cache
+
+# The Go cache validate-instance starts from. It builds the product's CLI, and a
+# run restores only what its own pull request or main has saved: ci.yml runs on
+# pull requests alone, so each of them compiled the CLI's dependencies again.
+#
+# setup-go names the cache after the runner image, Go's version and the
+# product's cli/go.sum, and never replaces one: a run that finds it saves
+# nothing. The daily run is for the changes no push here announces, which are
+# the product's own.
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "47 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: cache
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    # The image, the paths and the revision of validate-instance's `checks` job.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: this-is-tobi/ohmlab
+          ref: main
+          path: ohmlab
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: ohmlab/cli/go.mod
+          cache-dependency-path: ohmlab/cli/go.sum
+      - name: Compile the product's CLI
+        working-directory: ohmlab/cli
+        run: go build -o /dev/null .
